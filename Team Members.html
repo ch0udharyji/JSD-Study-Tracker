@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Members — JSD - Study Tracker</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Prevent theme flash on load (synced with main app preference) -->
+  <script>
+    (function(){
+      var t;
+      try { t = localStorage.getItem('studyPlannerTheme'); } catch(e) {}
+      t = t || 'system';
+      var dark = t === 'dark' || (t === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ======== Header ======== -->
+  <header class="app-header">
+    <h1 class="app-title">JSD - Study Tracker</h1>
+    <nav class="app-nav" aria-label="Main navigation">
+      <a class="nav-btn" href="index.html">Study Tracker App</a>
+      <a class="nav-btn active" href="Team%20Members.html" aria-current="page">Team Members</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <div class="team-container">
+
+      <!-- Project Banner Card -->
+      <section class="team-hero" aria-label="Project team overview">
+        <div class="team-hero-top">
+          <div>
+            <span class="team-course-badge">Bennett University &bull; Web Development (2026FSWD100)</span>
+            <h2 class="team-heading">Project Team &amp; Contributor Directory</h2>
+            <p class="team-intro">
+              <strong>JSD - Study Tracker</strong> (named after team initials <strong>J</strong>anya,
+              <strong>S</strong>hubham, and <strong>D</strong>ivyanshu) is a zero-dependency, client-side
+              study planner, Pomodoro focus timer, and analytics web application built for first-year
+              B.Tech. Computer Science &amp; Engineering students.
+            </p>
+          </div>
+          <a href="index.html" class="btn btn-primary">&larr; Back to App</a>
+        </div>
+
+        <div class="team-meta-grid">
+          <div class="team-meta-item">
+            <span class="team-meta-label">Institution</span>
+            <span class="team-meta-value">School of CSET, Bennett University, Greater Noida</span>
+          </div>
+          <div class="team-meta-item">
+            <span class="team-meta-label">Programme &amp; Session</span>
+            <span class="team-meta-value">B.Tech.-CSE (2026&ndash;2030)</span>
+          </div>
+          <div class="team-meta-item">
+            <span class="team-meta-label">License</span>
+            <span class="team-meta-value">MIT License (2026)</span>
+          </div>
+          <div class="team-meta-item">
+            <span class="team-meta-label">Repository</span>
+            <span class="team-meta-value">
+              <a href="https://github.com/ch0udharyji/JSD-Study-Tracker" target="_blank" rel="noopener noreferrer">
+                github.com/ch0udharyji/JSD-Study-Tracker
+              </a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Team Member Cards -->
+      <section class="team-grid" aria-label="Team member profiles">
+
+        <!-- Member 1: Shubham Choudhary -->
+        <article class="team-card">
+          <div class="team-card-header">
+            <div class="team-avatar" style="background: var(--accent);">
+              <span>SC</span>
+              <img class="team-avatar-img" data-github="ch0udharyji" alt="Shubham Choudhary GitHub profile photo" loading="lazy">
+            </div>
+            <div class="team-identity">
+              <h3>Shubham Choudhary</h3>
+              <div class="team-id">Enrollment No.: S26CSEU2333</div>
+              <a class="team-github-link" href="https://github.com/ch0udharyji" target="_blank" rel="noopener noreferrer">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>@ch0udharyji</span>
+              </a>
+            </div>
+          </div>
+          <span class="team-role-pill role-js-core">JavaScript &mdash; Core Architecture, Persistence &amp; Timer</span>
+          <ul class="team-resp-list">
+            <li><strong>Persistence &amp; Schema (<code>js/storage.js</code>):</strong> Built <code>App.Storage</code> (<code>studyPlannerData</code>, <code>CURRENT_SCHEMA = 1</code>, <code>PALETTE</code>, JSON export/import validation).</li>
+            <li><strong>Reactive State Store (<code>js/store.js</code>):</strong> Designed <code>App.Store</code> centralized state, pub/sub notifications, and lightweight <code>saveTimerState()</code>.</li>
+            <li><strong>Pomodoro Engine (<code>js/timer.js</code>):</strong> Engineered timestamp-based countdowns, 50% elapsed skip logging, auto-start transitions, and reload recovery (<code>resumeIfNeeded</code>).</li>
+            <li><strong>Bootstrap &amp; Shared UI (<code>js/main.js</code>, <code>js/ui.js</code>):</strong> Wired startup, SVG progress ring updates, Web Audio completion chimes, browser Notifications, <code>Space</code>/<code>R</code>/<code>S</code> shortcuts, Settings, and Light/Dark/System themes.</li>
+          </ul>
+          <div class="team-files">
+            <span class="file-chip">js/storage.js</span>
+            <span class="file-chip">js/store.js</span>
+            <span class="file-chip">js/timer.js</span>
+            <span class="file-chip">js/main.js</span>
+            <span class="file-chip">js/ui.js (shared)</span>
+          </div>
+        </article>
+
+        <!-- Member 2: Divyanshu Kumar -->
+        <article class="team-card">
+          <div class="team-card-header">
+            <div class="team-avatar" style="background: var(--success);">
+              <span>DK</span>
+              <img class="team-avatar-img" data-github="geekydivyanshu" alt="Divyanshu Kumar GitHub profile photo" loading="lazy">
+            </div>
+            <div class="team-identity">
+              <h3>Divyanshu Kumar</h3>
+              <div class="team-id">Enrollment No.: S26CSEU2341</div>
+              <a class="team-github-link" href="https://github.com/geekydivyanshu" target="_blank" rel="noopener noreferrer">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>@geekydivyanshu</span>
+              </a>
+            </div>
+          </div>
+          <span class="team-role-pill role-js-analytics">JavaScript &mdash; Tasks, Subjects, Analytics &amp; Charts</span>
+          <ul class="team-resp-list">
+            <li><strong>Subjects &amp; Tasks Logic (<code>js/tasks.js</code>):</strong> Built <code>App.Tasks</code> for subject/task CRUD, safe task unassignment on delete, drag-and-drop &amp; keyboard reordering, multi-criteria filtering, search, sorting, and overdue detection.</li>
+            <li><strong>Statistics Engine (<code>js/stats.js</code>):</strong> Implemented pure helpers for today/week/all-time focus minutes, 7-day rolling series, per-subject breakdown, best weekday, and local-date study streaks.</li>
+            <li><strong>SVG Visualization (<code>js/charts.js</code>):</strong> Hand-coded responsive SVG weekly bar charts (dynamic Y-axis scaling) and subject donut charts with color-coded legends.</li>
+            <li><strong>Task, Modal &amp; Stats UI (<code>js/ui.js</code>):</strong> Built view switching, subject palette picker, task cards, HTML Drag &amp; Drop handlers, modal/confirm dialogs, and Statistics rendering.</li>
+          </ul>
+          <div class="team-files">
+            <span class="file-chip">js/tasks.js</span>
+            <span class="file-chip">js/stats.js</span>
+            <span class="file-chip">js/charts.js</span>
+            <span class="file-chip">js/ui.js (shared)</span>
+          </div>
+        </article>
+
+        <!-- Member 3: Janya Suri -->
+        <article class="team-card">
+          <div class="team-card-header">
+            <div class="team-avatar" style="background: #0984e3;">
+              <span>JS</span>
+              <img class="team-avatar-img" data-github="janyasuri" alt="Janya Suri GitHub profile photo" loading="lazy">
+            </div>
+            <div class="team-identity">
+              <h3>Janya Suri</h3>
+              <div class="team-id">Enrollment No.: S26CSEU2290</div>
+              <a class="team-github-link" href="https://github.com/janyasuri" target="_blank" rel="noopener noreferrer">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>@janyasuri</span>
+              </a>
+            </div>
+          </div>
+          <span class="team-role-pill role-ui">UI &mdash; Semantic HTML5 &amp; CSS3 Design System</span>
+          <ul class="team-resp-list">
+            <li><strong>Document Structure &amp; Accessibility (<code>index.html</code>):</strong> Authored semantic SPA views (<code>#view-tasks</code>, <code>#view-timer</code>, <code>#view-stats</code>, <code>#view-settings</code>), ARIA labels/modal roles, SVG timer ring markup, and theme-flash guard.</li>
+            <li><strong>Design Tokens &amp; Theming (<code>css/base.css</code>):</strong> Defined CSS custom properties, typography scale, semantic status badges, 8-color subject palette, and true-charcoal <code>[data-theme="dark"]</code> mode.</li>
+            <li><strong>Page Layout &amp; Breakpoints (<code>css/layout.css</code>):</strong> Built the two-column sticky sidebar grid, centered Timer/Stats/Settings containers, and responsive rules at <code>768px</code> and <code>480px</code>.</li>
+            <li><strong>Component Styling (<code>css/components.css</code>):</strong> Styled buttons, custom toggle switches, theme switcher, priority/overdue task cards, drag drop indicators, timer display, and chart containers.</li>
+          </ul>
+          <div class="team-files">
+            <span class="file-chip">index.html</span>
+            <span class="file-chip">css/base.css</span>
+            <span class="file-chip">css/layout.css</span>
+            <span class="file-chip">css/components.css</span>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- File Ownership Summary Matrix -->
+      <section class="chart-section" aria-label="File ownership summary">
+        <h3>Codebase Ownership Summary</h3>
+        <div class="ownership-table-wrap">
+          <table class="ownership-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Contributor(s)</th>
+                <th>Area of Responsibility</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>index.html</code></td>
+                <td>Janya Suri</td>
+                <td>Semantic SPA structure, four views, ARIA accessibility, SVG timer ring</td>
+              </tr>
+              <tr>
+                <td><code>Team Members.html</code></td>
+                <td>JSD Team</td>
+                <td>Contributor profiles, module ownership matrix, and project metadata</td>
+              </tr>
+              <tr>
+                <td><code>css/base.css</code></td>
+                <td>Janya Suri</td>
+                <td>Design tokens, CSS reset, accessibility utilities &amp; dark theme</td>
+              </tr>
+              <tr>
+                <td><code>css/layout.css</code></td>
+                <td>Janya Suri</td>
+                <td>Grid/flex layouts, sticky panels, footer &amp; mobile breakpoints</td>
+              </tr>
+              <tr>
+                <td><code>css/components.css</code></td>
+                <td>Janya Suri</td>
+                <td>Component styles, badges, drag states, toggles, charts &amp; cards</td>
+              </tr>
+              <tr>
+                <td><code>js/storage.js</code></td>
+                <td>Shubham Choudhary</td>
+                <td><code>localStorage</code> persistence, schema v1 &amp; JSON export/import</td>
+              </tr>
+              <tr>
+                <td><code>js/store.js</code></td>
+                <td>Shubham Choudhary</td>
+                <td>Centralized state object &amp; publish/subscribe notifications</td>
+              </tr>
+              <tr>
+                <td><code>js/timer.js</code></td>
+                <td>Shubham Choudhary</td>
+                <td>Timestamp Pomodoro engine, 50% skip rule &amp; reload resume</td>
+              </tr>
+              <tr>
+                <td><code>js/main.js</code></td>
+                <td>Shubham Choudhary</td>
+                <td>Application bootstrap &amp; module initialization</td>
+              </tr>
+              <tr>
+                <td><code>js/tasks.js</code></td>
+                <td>Divyanshu Kumar</td>
+                <td>Subjects, task CRUD, filters, search, sorting &amp; overdue check</td>
+              </tr>
+              <tr>
+                <td><code>js/stats.js</code></td>
+                <td>Divyanshu Kumar</td>
+                <td>Focus time metrics, best weekday &amp; local-date streak calculation</td>
+              </tr>
+              <tr>
+                <td><code>js/charts.js</code></td>
+                <td>Divyanshu Kumar</td>
+                <td>Hand-drawn SVG 7-day bar chart &amp; subject donut chart</td>
+              </tr>
+              <tr>
+                <td><code>js/ui.js</code></td>
+                <td>Shubham Choudhary &amp; Divyanshu Kumar</td>
+                <td>Shared DOM rendering, event wiring, audio chimes &amp; shortcuts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ======== Footer ======== -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <span>JSD - Study Tracker &bull; Bennett University (2026FSWD100)</span>
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href="index.html" class="footer-link">Home</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="Team%20Members.html" class="footer-link active" aria-current="page">Team Members</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://github.com/ch0udharyji/JSD-Study-Tracker" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Auto-fetch GitHub profile avatars with clean offline/error fallback to initials -->
+<script>
+  (function() {
+    'use strict';
+    var imgs = document.querySelectorAll('img.team-avatar-img[data-github]');
+    for (var i = 0; i < imgs.length; i++) {
+      (function(img) {
+        var username = img.getAttribute('data-github');
+        if (!username) return;
+        var triedApi = false;
+
+        img.addEventListener('load', function() {
+          if (img.naturalWidth > 0) {
+            img.classList.add('loaded');
+          }
+        });
+
+        img.addEventListener('error', function() {
+          if (!triedApi && typeof fetch === 'function') {
+            triedApi = true;
+            fetch('https://api.github.com/users/' + encodeURIComponent(username))
+              .then(function(res) { return res.ok ? res.json() : null; })
+              .then(function(data) {
+                if (data && data.avatar_url) {
+                  img.src = data.avatar_url;
+                } else {
+                  img.style.display = 'none';
+                }
+              })
+              .catch(function() {
+                img.style.display = 'none';
+              });
+          } else {
+            img.style.display = 'none';
+          }
+        });
+
+        img.src = 'https://github.com/' + encodeURIComponent(username) + '.png?size=200';
+      })(imgs[i]);
+    }
+  })();
+</script>
+
+</body>
+</html>
