@@ -1,0 +1,161 @@
+/* base.css -- Reset, CSS custom properties, typography */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Surfaces */
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #edf2f7;
+
+  /* Text */
+  --text-primary: #2d3436;
+  --text-secondary: #636e72;
+  --text-muted: #b2bec3;
+
+  /* Brand */
+  --accent: #6c5ce7;
+  --accent-hover: #5a4bd1;
+  --accent-light: #ddd6fe;
+
+  /* Semantic */
+  --success: #00b894;
+  --success-light: #d1fae5;
+  --warning: #f59e0b;
+  --warning-light: #fef3c7;
+  --danger: #d63031;
+  --danger-light: #fee2e2;
+
+  /* Borders and shadows */
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Subject colour palette */
+  --palette-1: #6c5ce7;
+  --palette-2: #00b894;
+  --palette-3: #e17055;
+  --palette-4: #0984e3;
+  --palette-5: #f59e0b;
+  --palette-6: #e84393;
+  --palette-7: #00cec9;
+  --palette-8: #636e72;
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 3rem;
+}
+
+/* ---- Dark theme overrides ---- */
+[data-theme="dark"] {
+  /* Surfaces — true black / charcoal, zero purple tint */
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --bg-tertiary: #1e1e1e;
+
+  /* Text — neutral grays */
+  --text-primary: #e5e5e5;
+  --text-secondary: #a0a0a0;
+  --text-muted: #555555;
+
+  /* Brand */
+  --accent: #8b7cf7;
+  --accent-hover: #9d90fa;
+  --accent-light: #1a1528;
+
+  /* Semantic — brighter tones for dark backgrounds */
+  --success: #34d399;
+  --success-light: #052e16;
+  --warning: #fbbf24;
+  --warning-light: #422006;
+  --danger: #f87171;
+  --danger-light: #450a0a;
+
+  /* Borders & shadows */
+  --border: #262626;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.5);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.6);
+  --shadow-lg: 0 8px 28px rgba(0,0,0,0.7);
+
+  color-scheme: dark;
+}
+
+html {
+  scrollbar-color: var(--border) var(--bg-primary);
+  scrollbar-width: thin;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--fs-base);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-lg); margin-bottom: 0.75rem; }
+h3 { font-size: var(--fs-base); margin-bottom: 0.5rem; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { list-style: none; }
+
+input, select, button, textarea { font-family: inherit; font-size: inherit; }
+
+button { cursor: pointer; border: none; background: none; }
+
+::selection {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
